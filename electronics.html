@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 五十四本手冊 · 速查索引</title>
+<title>電子／機電 五十六本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -58,8 +58,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-11-25</div>
-  <h1>電子電路與機電：五十四本手冊</h1>
+  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-11-30</div>
+  <h1>電子電路與機電：五十六本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -72,6 +72,11 @@
       <tr><td>元件發燙、燒掉</td><td class="k"><a class="jump" href="#sk-analog">electronics-fundamentals</a></td></tr>
       <tr><td>電路不動、量到怪電壓</td><td class="k"><a class="jump" href="#sk-analog">electronics-fundamentals</a></td></tr>
       <tr><td>3.3V 接 5V 會不會壞</td><td class="k"><a class="jump" href="#sk-analog">electronics-fundamentals</a></td></tr>
+      <tr><td>要用 Buck，但不知電感／電容選多少</td><td class="k"><a class="jump" href="#sk-buck">buck-converter-design</a></td></tr>
+      <tr><td>輸出漣波大、藍牙一連線就重啟</td><td class="k"><a class="jump" href="#sk-buck">buck-converter-design</a></td></tr>
+      <tr><td>一插電源，行動電源自己跳保護</td><td class="k"><a class="jump" href="#sk-inrush">inrush-current-and-soft-start</a></td></tr>
+      <tr><td>接頭插拔有火花、用久發黑</td><td class="k"><a class="jump" href="#sk-inrush">inrush-current-and-soft-start</a></td></tr>
+      <tr><td>保險絲「每次開機」就燒</td><td class="k"><a class="jump" href="#sk-inrush">inrush-current-and-soft-start</a></td></tr>
       <tr><td>I²C 掃不到、偶爾成功、卡死</td><td class="k"><a class="jump" href="#sk-i2c">i2c-basics-and-bus-debug</a></td></tr>
       <tr><td>上拉／下拉要多大、為什麼非有不可</td><td class="k"><a class="jump" href="#sk-pullup">pull-up-resistor-why</a></td></tr>
       <tr><td>沒用到的腳可以放著不管嗎（floating）</td><td class="k"><a class="jump" href="#sk-pullup">pull-up-resistor-why</a></td></tr>
@@ -231,14 +236,26 @@
     </tbody>
   </table>
 
-  <!-- 2 五十四本 -->
-  <h2 id="skills">② 五十四本手冊</h2>
+  <!-- 2 五十六本 -->
+  <h2 id="skills">② 五十六本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
       <h3>electronics-fundamentals</h3>
       <p>電源預算、電阻電容算法、去耦濾波、二極體保護、MOSFET 開關、BJT、運放五條、數位介面、量測、20 個常見錯誤。</p>
       <div><span class="tag">什麼東西會燙</span><span class="tag">Rds(on)</span><span class="tag">上拉</span></div>
+    </div>
+    <div class="card" id="sk-buck">
+      <div class="sub">POWER / BUCK</div>
+      <h3>buck-converter-design</h3>
+      <p><b>Buck 的成敗 90% 在 layout，不在選料。</b>六個數字算完就能下單：D、ΔIL=20~40%、L=Vout(Vin−Vout)/(ΔIL·fsw·Vin)（12V→5V/1A/500kHz → 19.4µH 取 22µH）、Ipeak=Iout+ΔIL/2、Cout=ΔIL/(8·fsw·ΔV)、Icin,rms=Iout·√(D(1−D))（D=0.5 時吃掉半個 Iout）。三鐵則：輸入電容貼死 VIN/GND、熱迴路面積最小（高電流同層不用 via）、FB 遠離電感；15 mil/A、每 200mA 一顆 via（TI SNVA021C）。陶瓷電容 DC bias 吃掉 <b>35~65%</b>（10µF 6.3V 在 5V 只剩約 4µF）→ 算 7.5µF 要買 22µF。量漣波：20MHz 頻寬＋彈簧地，單端探棒會多量到 <b>6 倍</b>假雜訊（EEVblog #594）。</p>
+      <div><span class="tag">電感 Isat</span><span class="tag">熱迴路</span><span class="tag">DC bias 掉容</span><span class="tag">20MHz</span></div>
+    </div>
+    <div class="card" id="sk-inrush">
+      <div class="sub">POWER / INRUSH</div>
+      <h3>inrush-current-and-soft-start</h3>
+      <p>通電那一瞬間，空電容等於一根短路導線：<b>峰值只由迴路電阻決定（I=Vin/R），電容大小決定「撐多久」與能量 ½CV²</b>。USB 2.0 限下游 10µF、湧浪電荷 <b>50µC</b>（＝10µF×5V）、上升斜率 ≤100mA/µs（USB-IF 2000 §7.2.4.1）。真相：10µF 和 1000µF 峰值一樣，差別是 2µs vs 200µs；24V/470µF 一插倒 135mJ 進接點 → 久而久之發黑熔掉。解法四層：預充電阻（選<b>脈衝能量</b>不是瓦數）、NTC、PTC（保護但不解決、自己造成壓降）、load switch／eFuse 軟啟動。</p>
+      <div><span class="tag">50µC</span><span class="tag">打火</span><span class="tag">預充</span><span class="tag">soft-start</span></div>
     </div>
     <div class="card" id="sk-digital">
       <div class="sub">DIGITAL</div>
@@ -612,6 +629,14 @@
       <tr><td>電容撐住峰值</td><td class="k">ΔV = I·t/C　（100µF、20mA、1.5ms → 0.3V）</td></tr>
       <tr><td>LDO 損耗</td><td class="k">P = (Vin − Vout)·I</td></tr>
       <tr><td>LDO 效率</td><td class="k">η = Vout / Vin（小負載改 ÷(Vin·(I+Iq))）</td></tr>
+      <tr><td>Buck 電感值</td><td class="k">L = Vout(Vin−Vout) / (ΔIL·fsw·Vin)　ΔIL = 0.2~0.4×Iout（TI SLVA477）</td></tr>
+      <tr><td>Buck 峰值電流</td><td class="k">Ipeak = Iout + ΔIL/2　電感 Isat ≥ 1.3~1.5×Ipeak</td></tr>
+      <tr><td>Buck 輸出漣波</td><td class="k">ΔV ≈ ΔIL/(8·fsw·Cout) + ESR·ΔIL</td></tr>
+      <tr><td>Buck 輸入電容電流</td><td class="k">Icin,rms = Iout·√(D(1−D))　D=0.5 時最大 = 0.5×Iout</td></tr>
+      <tr><td>Buck 回饋分壓</td><td class="k">Vout = VFB·(1 + R1/R2)　分壓電流 ≥ 100×IFB</td></tr>
+      <tr><td>湧浪峰值／時間</td><td class="k">Ipk = Vin / R_loop；τ = R·C；充滿 ≈5τ</td></tr>
+      <tr><td>湧浪電荷／能量</td><td class="k">Q = C·Vin；E = ½·C·Vin²　（24V/470µF = 135mJ）</td></tr>
+      <tr><td>預充電阻</td><td class="k">R = Vin / I_limit；尖峰功率 = Vin²/R（選「脈衝能量」額定）</td></tr>
       <tr><td>I²C Rp 上限</td><td class="k">Rp(max) = tr / (0.8473·Cb)</td></tr>
       <tr><td>I²C Rp 下限</td><td class="k">Rp(min) = (VDD − 0.4) / IOL</td></tr>
       <tr><td>I²C 上升時間</td><td class="k">tr = 0.8473·Rp·Cb　（2.2k × 100pF = 186ns）</td></tr>
@@ -734,6 +759,10 @@
       <tr><td>類比／數位分區</td><td class="k">距離 ≥ 20× 介質厚度（0.2mm → 4mm）；要跨界串 1–2kΩ</td></tr>
       <tr><td>2 吋走線的地阻抗</td><td class="k">DC 0Ω；300MHz 是 <b>18Ω</b>（屏蔽線這樣接等於沒接）</td></tr>
       <tr><td>選穩壓器</td><td class="k">電池→Iq&lt;100µA；壓差/Vin&lt;15%→LDO；&gt;40%→Buck</td></tr>
+      <tr><td>Buck 電源走線／換層</td><td class="k">每 1A ≥ <b>15 mil（0.381mm）</b>；via 每 <b>200mA 一顆</b>（TI SNVA021C）</td></tr>
+      <tr><td>陶瓷電容 DC bias</td><td class="k">10µF 6.3V X7R 0805：額定電壓掉 <b>35~65%</b>、3.3V 掉 12~32%（PCNS 2019）；5V 只剩約 <b>40%</b></td></tr>
+      <tr><td>USB 熱插拔上限</td><td class="k">下游 <b>10µF</b>、電荷 <b>50µC</b>、斜率 ≤100mA/µs、主機吸收 500mA 峰值／壓降 330mV（USB 2.0 §7.2.4.1）</td></tr>
+      <tr><td>Buck 漣波驗收</td><td class="k">數位 MCU &lt;50mVpp／ADC &lt;10mVpp／麥克風・射頻 &lt;3mVpp（20MHz 頻寬、彈簧地）</td></tr>
       <tr><td>TP4056 熱實算（5V 進）</td><td class="k">250mA→66°C　500mA→106°C　800mA→<b>150°C</b>（自動降流）→ 實用天花板 500mA</td></tr>
       <tr><td>TP4056 RPROG=1.2k 實際電流</td><td class="k">833mA（XBLW）～1208mA（EVVO）＝差 <b>45%</b>，別信「1.2k=1A」</td></tr>
       <tr><td>鋰電舒服充電電流</td><td class="k">0.5C~1C（500mAh → 250~500mA）；涓流門檻 2.9V；回充 4.05~4.12V</td></tr>
@@ -983,7 +1012,7 @@ python3 rail_triage.py --csv readings.csv --tol 0.3</code></pre>
 
   <div class="foot">
     <a href="/">← 回總入口</a><br>
-    最後更新 2026-11-28 · 五十四本手冊由 Hermes Agent 小威工程師 維護
+    最後更新 2026-11-30 · 五十六本手冊由 Hermes Agent 小威工程師 維護
   </div>
 </div>
 <div id="toast"></div>

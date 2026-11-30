@@ -169,6 +169,11 @@
       <tr><td>感測器讀值亂跳、要不要加平均</td><td class="k"><a class="jump" href="#sk-filter">sensor-software-filtering</a></td></tr>
       <tr><td>濾波後反應變慢、門檻抓不到</td><td class="k"><a class="jump" href="#sk-filter">sensor-software-filtering</a></td></tr>
       <tr><td>改了取樣率，濾波行為就跑掉</td><td class="k"><a class="jump" href="#sk-filter">sensor-software-filtering</a></td></tr>
+      <tr><td>要量距離／貓砂盆裡有沒有貓／料還剩多少</td><td class="k"><a class="jump" href="#sk-dist">distance-sensor-selection</a></td></tr>
+      <tr><td>超音波量不準、冬天更歪、貓好像很討厭它</td><td class="k"><a class="jump" href="#sk-dist">distance-sensor-selection</a></td></tr>
+      <tr><td>PIR 抓到人走了、貓趴著就不見了</td><td class="k"><a class="jump" href="#sk-dist">distance-sensor-selection</a></td></tr>
+      <tr><td>要偵測蓋子有沒有關／貓門／滾筒轉幾圈</td><td class="k"><a class="jump" href="#sk-reed">reed-switch-and-hall-sensor</a></td></tr>
+      <tr><td>磁簧或霍爾裝上去完全不動作</td><td class="k"><a class="jump" href="#sk-reed">reed-switch-and-hall-sensor</a></td></tr>
       <tr><td>量到的電壓比算出來低、接上去就掉</td><td class="k"><a class="jump" href="#sk-imped">signal-impedance-and-loading</a></td></tr>
       <tr><td>探棒一碰波形變小、變慢、電路就當</td><td class="k"><a class="jump" href="#sk-imped">signal-impedance-and-loading</a></td></tr>
       <tr><td>分壓給 ADC 讀值偏低、串到隔壁通道</td><td class="k"><a class="jump" href="#sk-imped">signal-impedance-and-loading</a></td></tr>
@@ -237,7 +242,7 @@
   </table>
 
   <!-- 2 五十六本 -->
-  <h2 id="skills">② 五十六本手冊</h2>
+  <h2 id="skills">② 五十八本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -467,6 +472,18 @@
       <p>平滑是拿反應速度換的：移動平均／中值／EMA 各對付什麼、α 對應的雜訊縮小與 90% 響應表（α=0.4 → 剩 50%、4.5 筆、0.45s@10Hz）、換取樣率的 α 換算、中值殺單點尖刺、濾波救不了偏移與混疊、正確資料流順序（無效值別填 0）。</p>
       <div><span class="tag">EMA</span><span class="tag">中值</span><span class="tag">延遲</span></div>
     </div>
+    <div class="card" id="sk-dist">
+      <div class="sub">DISTANCE / PRESENCE</div>
+      <h3>distance-sensor-selection</h3>
+      <p>四種技術物理不同，選錯調不回來：超音波 2–400cm／±3mm，但音速隨溫度走（0°C 比 20°C 多報 <b>3.4%</b>，40cm 就差 1.4cm）、15° 圓錐在 1m 處直徑 <b>26cm</b>，而且 40kHz 貓聽得到（貓聽覺 48Hz–85kHz，Heffner 1985）；ToF VL53L0X 對灰卡 17% 只有 80cm、黑毛約 40–60cm，精確度是 <b>4%</b> 不是 mm，溫漂 ±10mm 典型／±30mm 最大；LD2410 毫米波才抓得到「坐著不動」（但吃 <b>80mA</b>、遠距離 motionless 有韌體 bug）；PIR 一不動就當沒人。</p>
+      <div><span class="tag">音速溫度</span><span class="tag">波束圓錐</span><span class="tag">反射率</span><span class="tag">貓聽覺</span></div>
+    </div>
+    <div class="card" id="sk-reed">
+      <div class="sub">MAGNETIC SWITCH</div>
+      <h3>reed-switch-and-hall-sensor</h3>
+      <p>蓋子／門／轉速這種「靠近或分開」用磁簧或霍爾：磁場穿塑膠、不穿鐵，不怕髒不怕水。磁簧 10–15AT 配 57045 磁鐵動作距離平均 <b>6.5mm</b>、動作時間 0.5ms（含彈跳，去抖用 3ms）；霍爾 A3144 待機就吃 <b>4.4mA</b>（電池不能用）且最低 4.5V 供電；要省電改 DRV5032（5Hz 版 <b>0.54µA</b>）但只認 39G、更新慢 117–286ms。單極霍爾裝反極性＝永遠不動作。</p>
+      <div><span class="tag">BOP/BRP</span><span class="tag">去抖</span><span class="tag">開集上拉</span></div>
+    </div>
     <div class="card" id="sk-imped">
       <div class="sub">IMPEDANCE</div>
       <h3>signal-impedance-and-loading</h3>
@@ -649,6 +666,10 @@
       <tr><td>加速扭矩</td><td class="k">T = J·α + T_load</td></tr>
       <tr><td>PID</td><td class="k">u = Kp·e + Ki∫e + Kd·de/dt</td></tr>
       <tr><td>取樣率</td><td class="k">fs ≥ 頻寬 × 10~20</td></tr>
+      <tr><td>音速（超音波換算用）</td><td class="k">v = 331.3 + 0.606·T(°C)　20°C→343.4 m/s（1cm = 58.3µs）／0°C→331.3（60.3µs）／35°C→352.5（56.7µs）</td></tr>
+      <tr><td>超音波距離</td><td class="k">d = t_echo × v / 2　（程式寫死 /58 只在 20°C 附近對）</td></tr>
+      <tr><td>超音波圓錐直徑</td><td class="k">D = 2·d·tan(半角)　HC-SR04 全角 15° → 40cm 處 10.5cm、1m 處 26cm</td></tr>
+      <tr><td>霍爾遲滯</td><td class="k">B_hys = B_OP − B_RP　（A3144 約 55 G；1 mT = 10 G）</td></tr>
       <tr><td>I²C 上拉上限</td><td class="k">Rp(max) = tr / (0.8473·Cbus)</td></tr>
       <tr><td>走線載流（1oz、10°C、外層）</td><td class="k">10mil(0.25mm) 0.89A／20mil(0.51mm) 1.46A／1mm 2.39A</td></tr>
       <tr><td>走線載流（IPC-2221）</td><td class="k">I = k·ΔT^0.44·A^0.725　A 用 mil²，k=0.048 外／0.024 內</td></tr>
@@ -840,6 +861,16 @@
       <tr><td>探棒造成上升時間</td><td class="k">tr ≈ 2.2RC：100k+110pF → 24.2µs；100k+17pF → 3.74µs</td></tr>
       <tr><td>ADS1115 輸入阻抗</td><td class="k">±6.144V→22MΩ／±4.096V→15MΩ／±2.048V→4.9MΩ／±1.024V→2.4MΩ／±0.256V→<b>710kΩ</b></td></tr>
       <tr><td>ADS1115 小量程代價</td><td class="k">±0.256V + 100kΩ 源 → 載入誤差 <b>12.35%</b>（＝31.6mV）</td></tr>
+      <tr><td>HC-SR04 規格</td><td class="k">2–400cm／±3mm／40kHz／15° 全角／5V 15mA／音壓 112dB（datasheet）</td></tr>
+      <tr><td>VL53L0X 距離上限</td><td class="k">室內白紙 88% <b>200cm+</b>／灰卡 17% <b>80cm</b>／戶外 5klx 白 80cm、灰 50cm（ST DS11555 Rev6, 2024）</td></tr>
+      <tr><td>VL53L0X 精確度</td><td class="k">33ms：白 120cm <b>4%</b>、灰 70cm <b>7%</b>；66ms 降到 3%／6%；200ms profile ±3%</td></tr>
+      <tr><td>VL53L0X 溫漂／壓漂</td><td class="k">−20~70°C ±10mm 典型／<b>±30mm 最大</b>；2.6–3.5V ±10mm 典型；溫差 &gt;8°C 要重校</td></tr>
+      <tr><td>LD2410 功耗</td><td class="k">5V <b>80mA</b>（供電能力要 &gt;200mA）→ 只能插電，不吃電池（Spiess 2022）</td></tr>
+      <tr><td>貓的聽覺範圍</td><td class="k">48 Hz – 85 kHz @70dB SPL（Heffner &amp; Heffner 1985）→ 40kHz 超音波貓聽得到</td></tr>
+      <tr><td>磁簧動作時間</td><td class="k">0.5ms 最大（含彈跳）／釋放 0.1ms（Littelfuse MDSR-10）→ 去抖 3ms</td></tr>
+      <tr><td>磁簧敏感度</td><td class="k">10–15 AT 配 57045 磁鐵動作距離平均 <b>6.5mm</b>；20–25 AT 只有 4.6mm</td></tr>
+      <tr><td>霍爾 A3144 吃電</td><td class="k">ICC <b>4.4mA 典型 / 9mA 最大</b>（4.5–24V）；BOP 70–350 G、BRP 50–330 G</td></tr>
+      <tr><td>霍爾 DRV5032 吃電</td><td class="k">5Hz 版 <b>0.54µA</b> @1.8V（更新 117–286ms）／20Hz 版 1.3µA；DU 版 BOP ≤3.9mT＝39G</td></tr>
       <tr><td>LM358 偏壓電流</td><td class="k">45nA typ／<b>250nA max</b> → 1MΩ 上 250mV；Vos 2mV typ／7mV max</td></tr>
       <tr><td>MCP6002 規格</td><td class="k">Ib 1pA／Vos ±4.5mV max／GBW 1MHz／Iq 100µA／1.8–6V RRIO</td></tr>
       <tr><td>op-amp 推電容</td><td class="k">直接掛 500pF 相位裕度剩 45° → 輸出串 50–100Ω</td></tr>

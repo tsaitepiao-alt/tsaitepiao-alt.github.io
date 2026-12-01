@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 五十六本手冊 · 速查索引</title>
+<title>電子／機電 六十本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -58,8 +58,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-11-30</div>
-  <h1>電子電路與機電：五十六本手冊</h1>
+  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-02</div>
+  <h1>電子電路與機電：六十本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -96,6 +96,8 @@
       <tr><td>這顆電池能撐幾天、續航怎麼估</td><td class="k"><a class="jump" href="#sk-batt">battery-life-budget</a></td></tr>
       <tr><td>RC 濾波截止頻率怎麼算、訊號被吃掉</td><td class="k"><a class="jump" href="#sk-rc">rc-filter-cutoff</a></td></tr>
       <tr><td>取樣率要多少、波形看起來怪（混疊）</td><td class="k"><a class="jump" href="#sk-adc">adc-sampling-and-aliasing</a></td></tr>
+      <tr><td>ADC 讀值不準、電量亂跳、換板子數字就變</td><td class="k"><a class="jump" href="#sk-vref">adc-voltage-reference</a></td></tr>
+      <tr><td>馬達一轉讀值就跳、長線就雜、該不該光耦隔離</td><td class="k"><a class="jump" href="#sk-iso">isolation-and-ground-loops</a></td></tr>
       <tr><td>要把聲音變成模型看得懂的數字（MFCC）</td><td class="k"><a class="jump" href="#sk-mfcc">audio-features-mfcc</a></td></tr>
       <tr><td>按一下跳好幾下、比較器輸出亂抖（chatter）</td><td class="k"><a class="jump" href="#sk-schmitt">schmitt-trigger-hysteresis</a></td></tr>
       <tr><td>計數器多算、光遮斷器邊緣毛毛的</td><td class="k"><a class="jump" href="#sk-schmitt">schmitt-trigger-hysteresis</a></td></tr>
@@ -241,8 +243,8 @@
     </tbody>
   </table>
 
-  <!-- 2 五十六本 -->
-  <h2 id="skills">② 五十八本手冊</h2>
+  <!-- 2 六十本 -->
+  <h2 id="skills">② 六十本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -309,6 +311,18 @@
       <h3>adc-sampling-and-aliasing</h3>
       <p>Nyquist 與混疊公式、為什麼 44.1k 不是 40k、貓叫該用 16kHz、ESP32-S3 內建 ADC 的真實上限（611–83,333Hz、INL ±8LSB、ADC2 不能連續）、SAR 前端 12τ 規矩。</p>
       <div><span class="tag">混疊</span><span class="tag">ESP32 ADC</span><span class="tag">100nF</span></div>
+    </div>
+    <div class="card" id="sk-vref">
+      <div class="sub">VREF / ADC ACCURACY</div>
+      <h3>adc-voltage-reference</h3>
+      <p>ADC 量的不是電壓，是「佔 Vref 幾成」——尺歪 1%，位數再多都歪。ATmega328P 內部 1.1V 實際 <b>1.0–1.2V</b>（±9%）；ESP32 每顆 eFuse 燒的 Vref 實測 <b>1149mV</b>（名目 1.1V 差 4.5%）。同一顆 UNO、同一個 2.5V 標準源：USB 5.2V 讀成 <b>2.4V</b>、4.8V 讀成 <b>2.6V</b>（Andreas #340）；ESP32 量 1V 顯示 0.9V，差 <b>10%</b>，12-bit 被非線性吃光。解法三條：比例式（HX711 共用 AVDD）、雙點校正（先 offset 後 gain，存 flash）、外部參考（TL431B ±0.5%、REF3030 ±0.05%）。</p>
+      <div><span class="tag">ratiometric</span><span class="tag">雙點校正</span><span class="tag">S/H 14pF</span><span class="tag">ADC2+WiFi</span></div>
+    </div>
+    <div class="card" id="sk-iso">
+      <div class="sub">ISOLATION / GROUND LOOP</div>
+      <h3>isolation-and-ground-loops</h3>
+      <p>雜訊不是天上掉下來的，是從「地」跑回來的：馬達每次開關都往地上打脈衝，走阻抗最低的路——而那條路常是你的訊號地。隔離是三件套：<b>訊號隔離＋隔離電源＋單點接地</b>，只加光耦不加隔離電源等於沒做。PC817 只有 <b>80kHz</b>、tr/tf 4/3µs（改 10k 上拉每邊 <b>26µs</b>）跑不動 115200 UART，CTR 五年剩 <b>50%</b>；隔離電源 B0505S 只有 1W、<b>50–120mVp-p</b> 漣波、無穩壓 → 後面必接 LDO＋π 濾波。貓砂盆：馬達啟動跳 20–50g，按佈線→就地濾波→單點接地→獨立 LDO→最後才隔離，驗收 &lt;1g。</p>
+      <div><span class="tag">ground loop</span><span class="tag">CTR 老化</span><span class="tag">B0505S</span><span class="tag">屏蔽單端接地</span></div>
     </div>
     <div class="card" id="sk-mfcc">
       <div class="sub">AUDIO FEATURES</div>
@@ -670,6 +684,10 @@
       <tr><td>超音波距離</td><td class="k">d = t_echo × v / 2　（程式寫死 /58 只在 20°C 附近對）</td></tr>
       <tr><td>超音波圓錐直徑</td><td class="k">D = 2·d·tan(半角)　HC-SR04 全角 15° → 40cm 處 10.5cm、1m 處 26cm</td></tr>
       <tr><td>霍爾遲滯</td><td class="k">B_hys = B_OP − B_RP　（A3144 約 55 G；1 mT = 10 G）</td></tr>
+      <tr><td>ADC 讀值</td><td class="k">code = Vin / Vref × (2^n − 1)　Vref 差 1% → 讀值差 1%（位數救不回來）</td></tr>
+      <tr><td>AVR 反量 Vcc</td><td class="k">Vcc = 1.1 × 1023 / code　（bandgap 當輸入、Vcc 當參考，Microchip AN2447）</td></tr>
+      <tr><td>雙點校正</td><td class="k">值 = (raw − raw₀) × 500 ÷ (raw₁ − raw₀)　順序：先 offset 後 gain</td></tr>
+      <tr><td>比例式量測</td><td class="k">訊號與 Vref 同一顆電源 → 電源漂移自動抵消（HX711 的 AVDD 同時供電橋與當參考）</td></tr>
       <tr><td>I²C 上拉上限</td><td class="k">Rp(max) = tr / (0.8473·Cbus)</td></tr>
       <tr><td>走線載流（1oz、10°C、外層）</td><td class="k">10mil(0.25mm) 0.89A／20mil(0.51mm) 1.46A／1mm 2.39A</td></tr>
       <tr><td>走線載流（IPC-2221）</td><td class="k">I = k·ΔT^0.44·A^0.725　A 用 mil²，k=0.048 外／0.024 內</td></tr>
@@ -778,6 +796,11 @@
       <tr><td>via 電感</td><td class="k">12mil 貫穿 1.6mm 板 1.27 nH；到 9mil 內層 0.096 nH；兩顆並聯 0.63 nH</td></tr>
       <tr><td>接地方式</td><td class="k">&lt;1MHz 單點；&gt;10MHz 平面（Ott 2009）</td></tr>
       <tr><td>類比／數位分區</td><td class="k">距離 ≥ 20× 介質厚度（0.2mm → 4mm）；要跨界串 1–2kΩ</td></tr>
+      <tr><td>Vref 精度 → 讀值誤差</td><td class="k">ATmega 內部 1.1V 實際 <b>1.0–1.2V（±9%）</b>／ESP32 eFuse 實測 <b>1149mV</b>（校正後可 &lt;1%）／TL431 標準 ±2.2%、A ±1%、<b>B ±0.5%</b>／REF3030 ±0.05%</td></tr>
+      <tr><td>ADC 取樣保持</td><td class="k">ATmega328P C_S/H = <b>14pF</b>、源阻抗 ≤<b>10kΩ</b>（Atmel 2016）；輸入端 100nF 降噪但變慢（Andreas #340）</td></tr>
+      <tr><td>PC817 光耦</td><td class="k">−3dB <b>80kHz</b>；tr/tf 4/3µs（18µs max，RL=100Ω）；改 10k 上拉每邊 <b>26µs</b> → 115200 UART 跑不動；CTR 50–600%，5 年剩 <b>50%</b></td></tr>
+      <tr><td>隔離電源 B0505S-1W</td><td class="k"><b>1W</b>（5V/200mA）、1–1.5kVDC、漣波 <b>50–120mVp-p</b>、150kHz、效率 70–77%、隔離電容 30pF、無穩壓</td></tr>
+      <tr><td>數位隔離器</td><td class="k">1–150Mbps、延遲 10–50ns、CMTI 25–150kV/µs，但需 <b>VCC1／VCC2 兩組獨立電源</b>（TI Precision Labs 2019）</td></tr>
       <tr><td>2 吋走線的地阻抗</td><td class="k">DC 0Ω；300MHz 是 <b>18Ω</b>（屏蔽線這樣接等於沒接）</td></tr>
       <tr><td>選穩壓器</td><td class="k">電池→Iq&lt;100µA；壓差/Vin&lt;15%→LDO；&gt;40%→Buck</td></tr>
       <tr><td>Buck 電源走線／換層</td><td class="k">每 1A ≥ <b>15 mil（0.381mm）</b>；via 每 <b>200mA 一顆</b>（TI SNVA021C）</td></tr>
@@ -1043,7 +1066,7 @@ python3 rail_triage.py --csv readings.csv --tol 0.3</code></pre>
 
   <div class="foot">
     <a href="/">← 回總入口</a><br>
-    最後更新 2026-11-30 · 五十六本手冊由 Hermes Agent 小威工程師 維護
+    最後更新 2026-12-02 · 六十本手冊由 Hermes Agent 小威工程師 維護
   </div>
 </div>
 <div id="toast"></div>

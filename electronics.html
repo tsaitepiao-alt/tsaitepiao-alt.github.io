@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 六十本手冊 · 速查索引</title>
+<title>電子／機電 六十二本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -59,7 +59,7 @@
 <body>
 <div class="wrap">
   <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-02</div>
-  <h1>電子電路與機電：六十本手冊</h1>
+  <h1>電子電路與機電：六十二本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -145,6 +145,9 @@
       <tr><td>焊點灰灰的、一坨饅頭、要不要重焊</td><td class="k"><a class="jump" href="#sk-solder">soldering-joint-diagnosis</a></td></tr>
       <tr><td>修東西怕拆壞焊盤、拆件怎麼拆</td><td class="k"><a class="jump" href="#sk-solder">soldering-joint-diagnosis</a></td></tr>
       <tr><td>焊完偶發斷線、接觸電阻變大</td><td class="k"><a class="jump" href="#sk-solder">soldering-joint-diagnosis</a></td></tr>
+      <tr><td>要自己焊樣板、QFN 熱風吹不上去、0603 黏在鑷子上</td><td class="k"><a class="jump" href="#sk-smd">smd-hand-soldering</a></td></tr>
+      <tr><td>元件拆封放好幾個月、還能不能直接焊（要不要烤）</td><td class="k"><a class="jump" href="#sk-msl">component-moisture-and-bake</a></td></tr>
+      <tr><td>熱風吹完功能正常但精度變差、找不到原因</td><td class="k"><a class="jump" href="#sk-msl">component-moisture-and-bake</a></td></tr>
       <tr><td>接頭插不進去、買錯 JST 尺寸</td><td class="k"><a class="jump" href="#sk-jst">jst-connector-selection</a></td></tr>
       <tr><td>接頭會自己掉、反插燒板</td><td class="k"><a class="jump" href="#sk-jst">jst-connector-selection</a></td></tr>
       <tr><td>壓接還是焊接、線斷在接頭旁</td><td class="k"><a class="jump" href="#sk-jst">jst-connector-selection</a></td></tr>
@@ -243,8 +246,8 @@
     </tbody>
   </table>
 
-  <!-- 2 六十本 -->
-  <h2 id="skills">② 六十本手冊</h2>
+  <!-- 2 六十二本 -->
+  <h2 id="skills">② 六十二本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -323,6 +326,18 @@
       <h3>isolation-and-ground-loops</h3>
       <p>雜訊不是天上掉下來的，是從「地」跑回來的：馬達每次開關都往地上打脈衝，走阻抗最低的路——而那條路常是你的訊號地。隔離是三件套：<b>訊號隔離＋隔離電源＋單點接地</b>，只加光耦不加隔離電源等於沒做。PC817 只有 <b>80kHz</b>、tr/tf 4/3µs（改 10k 上拉每邊 <b>26µs</b>）跑不動 115200 UART，CTR 五年剩 <b>50%</b>；隔離電源 B0505S 只有 1W、<b>50–120mVp-p</b> 漣波、無穩壓 → 後面必接 LDO＋π 濾波。貓砂盆：馬達啟動跳 20–50g，按佈線→就地濾波→單點接地→獨立 LDO→最後才隔離，驗收 &lt;1g。</p>
       <div><span class="tag">ground loop</span><span class="tag">CTR 老化</span><span class="tag">B0505S</span><span class="tag">屏蔽單端接地</span></div>
+    </div>
+    <div class="card" id="sk-smd">
+      <div class="sub">SMD / HAND SOLDERING</div>
+      <h3>smd-hand-soldering</h3>
+      <p>手焊成敗不在手穩，在三件事：<b>先固定一腳、助焊劑要夠、熱一次給到位</b>。0603 用「焊盤先放錫球 → 零件滑進去」；有腳 IC 用拖焊（0.5mm pitch FT232RL 純烙鐵可行，關鍵是大頭側面接觸＋來回拖）；<b>QFN 只有熱風一條路</b>：熱風 300°C／風量 50%、距離 5cm soak 到 150°C 一兩分鐘、再降到 6–12mm 吹到 225–250°C；<b>超過 250°C 或回流區 &gt;60 秒 → 板子分層報廢</b>。中墊錫一定要薄且平（凸起來 → 零件翹翹板 → 四邊全空焊，QFN 最常見死法）。QFN 側面看不到錫<b>不是缺陷</b>（IPC-A-610G 對無側壁鍍層不要求 toe fillet），別一直重焊。助焊劑選 <b>no-clean</b>：QFN 底下洗不到，RMA 會腐蝕、水洗型殘留導電。錫膏冷藏 0–10°C、回溫 3–4 小時、不建議冰回。</p>
+      <div><span class="tag">drag solder</span><span class="tag">QFN 熱風曲線</span><span class="tag">中墊上錫</span><span class="tag">no-clean</span></div>
+    </div>
+    <div class="card" id="sk-msl">
+      <div class="sub">MSL / MOISTURE</div>
+      <h3>component-moisture-and-bake</h3>
+      <p>IC 的黑塑膠殼（epoxy molding compound）<b>不是密封的</b>，會從空氣慢慢吸水；進 <b>245–260°C</b> 回焊爐時，內部的水瞬間變蒸氣、體積膨脹約 <b>1700 倍</b>，把封裝從裡面撐裂 —— <b>爆米花效應</b>，最惡毒的是外觀 100% 正常。MSL3（BGA／大 QFP／很多模組）拆封後只有 <b>168 小時</b>（30°C/60%RH，J-STD-033 Table 4），台灣夏天更短。過期就烤：<b>125°C／≤1.4mm 24h、1.4–2.0mm 48h、&gt;2.0mm 96h</b>；<b>捲帶只能 40°C／192h</b>（載帶會變形）。拆封看 HIC 三點（5/10/60%，藍→粉紅）。板子也會吸水：IPC-1601 容許 0.1–0.5% 重量，FR-4 <b>120°C 2–4h</b>，但 <b>OSP 表面只能 105°C</b>。MEMS 感測器是頭號受害者 —— 分層不一定死，是精度飄。</p>
+      <div><span class="tag">爆米花效應</span><span class="tag">floor life 168h</span><span class="tag">HIC 5/10/60</span><span class="tag">烘烤 125°C</span></div>
     </div>
     <div class="card" id="sk-mfcc">
       <div class="sub">AUDIO FEATURES</div>
@@ -984,6 +999,13 @@
       <tr><td>麵包板接觸電阻</td><td class="k">新品 <b>10~50mΩ</b>；健康 0.1~0.5Ω；<b>&gt;2Ω 換洞</b>；氧化鬆脫 5~10Ω</td></tr>
       <tr><td>麵包板震動實測</td><td class="k">便宜板＋細腳電阻：1 分鐘 <b>750 次</b>跳動 → 插拔 20 次後 <b>14,000 次</b>；粗腳/好板 0 次（Great Scott）</td></tr>
       <tr><td>麵包板寄生電容</td><td class="k">相鄰排 <b>2pF</b>（貴板約 3pF，LCR 實測）→ 官方限制 <b>&lt;10MHz</b></td></tr>
+      <tr><td>手焊熱風三段（QFN）</td><td class="k">300°C／風量 50%；5cm 距離 soak 到 <b>150°C 1–2 分</b>；降到 6–12mm 吹到 <b>225–250°C</b>；<b>&gt;250°C 或回流 &gt;60 秒 = 分層</b>（DigiKey 2023）</td></tr>
+      <tr><td>QFN 中墊／間隙</td><td class="k">散熱墊錫膏覆蓋 <b>50–80%</b>、貼合間隙（standoff）<b>50–75µm</b>、空洞總面積 <b>&lt;25%</b>（IPC-A-610／Infineon）</td></tr>
+      <tr><td>MSL 拆封後可用時間</td><td class="k">1 不限／2 一年／2a 4 週／<b>3 = 168h</b>／4 = 72h／5 = 48h／5a = 24h（≤30°C/60%RH，J-STD-033 Table 4）</td></tr>
+      <tr><td>元件烘烤</td><td class="k">125°C：≤1.4mm <b>24h</b>／1.4–2.0mm 48h／&gt;2.0mm 96h；<b>捲帶只能 40°C／192h</b>（載帶會變形）</td></tr>
+      <tr><td>板子含水與烘烤</td><td class="k">IPC-1601 含水容許 <b>0.1–0.5% 重量</b>；FR-4 <b>120°C 2–4h</b>（&gt;1.6mm 4–6h）；<b>OSP 只能 105°C</b></td></tr>
+      <tr><td>錫膏保存</td><td class="k">冷藏 <b>0–10°C</b>／回溫 <b>3–4 小時</b>（針筒約 15 分）／不加熱加速／開封不必冰回（Kester 2021）</td></tr>
+      <tr><td>吸水進爐的膨脹</td><td class="k">水→蒸氣 100°C 約 <b>1700 倍</b>；無鉛回焊峰值 <b>245–260°C</b> → 爆米花效應</td></tr>
     </tbody>
   </table>
 

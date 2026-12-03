@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 六十二本手冊 · 速查索引</title>
+<title>電子／機電 六十四本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -58,8 +58,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-02</div>
-  <h1>電子電路與機電：六十二本手冊</h1>
+  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-04</div>
+  <h1>電子電路與機電：六十四本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -129,6 +129,10 @@
       <tr><td>斷電了那條軌還有 2.6V</td><td class="k"><a class="jump" href="#sk-gating">peripheral-power-gating</a></td></tr>
       <tr><td>加一顆感測器，待機電流翻十倍</td><td class="k"><a class="jump" href="#sk-gating">peripheral-power-gating</a></td></tr>
       <tr><td>週邊電源要切：P-MOS 還是負載開關</td><td class="k"><a class="jump" href="#sk-gating">peripheral-power-gating</a></td></tr>
+      <tr><td>CR2032 推藍牙，一發射就當機／冬天特別容易重開</td><td class="k"><a class="jump" href="#sk-coin">coin-cell-power-budget</a></td></tr>
+      <tr><td>鈕扣電池能撐幾年、要不要並電容</td><td class="k"><a class="jump" href="#sk-coin">coin-cell-power-budget</a></td></tr>
+      <tr><td>要一顆按鍵開機、做完事自己關機</td><td class="k"><a class="jump" href="#sk-latch">soft-latch-power-switch</a></td></tr>
+      <tr><td>出貨放半年就沒電、想「真的斷電」</td><td class="k"><a class="jump" href="#sk-latch">soft-latch-power-switch</a></td></tr>
       <tr><td>deep 還是 light sleep、醒來划不划算</td><td class="k"><a class="jump" href="#sk-sleepmode">sleep-mode-selection</a></td></tr>
       <tr><td>每 10 秒醒一次，電池幾天就沒</td><td class="k"><a class="jump" href="#sk-sleepmode">sleep-mode-selection</a></td></tr>
       <tr><td>藍牙開著，待機從 10µA 變 30mA</td><td class="k"><a class="jump" href="#sk-ble">ble-power-tuning</a></td></tr>
@@ -247,7 +251,7 @@
   </table>
 
   <!-- 2 六十二本 -->
-  <h2 id="skills">② 六十二本手冊</h2>
+  <h2 id="skills">② 六十四本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -338,6 +342,18 @@
       <h3>component-moisture-and-bake</h3>
       <p>IC 的黑塑膠殼（epoxy molding compound）<b>不是密封的</b>，會從空氣慢慢吸水；進 <b>245–260°C</b> 回焊爐時，內部的水瞬間變蒸氣、體積膨脹約 <b>1700 倍</b>，把封裝從裡面撐裂 —— <b>爆米花效應</b>，最惡毒的是外觀 100% 正常。MSL3（BGA／大 QFP／很多模組）拆封後只有 <b>168 小時</b>（30°C/60%RH，J-STD-033 Table 4），台灣夏天更短。過期就烤：<b>125°C／≤1.4mm 24h、1.4–2.0mm 48h、&gt;2.0mm 96h</b>；<b>捲帶只能 40°C／192h</b>（載帶會變形）。拆封看 HIC 三點（5/10/60%，藍→粉紅）。板子也會吸水：IPC-1601 容許 0.1–0.5% 重量，FR-4 <b>120°C 2–4h</b>，但 <b>OSP 表面只能 105°C</b>。MEMS 感測器是頭號受害者 —— 分層不一定死，是精度飄。</p>
       <div><span class="tag">爆米花效應</span><span class="tag">floor life 168h</span><span class="tag">HIC 5/10/60</span><span class="tag">烘烤 125°C</span></div>
+    </div>
+    <div class="card" id="sk-coin">
+      <div class="sub">COIN CELL / PULSE</div>
+      <h3>coin-cell-power-budget</h3>
+      <p>鈕扣電池不是「小電池」，是一顆<b>內阻 10–40Ω、快沒電時 50–100Ω</b> 的電池，所以容量（235mAh）幾乎不是限制，<b>壓降 = 峰值電流 × 內阻</b> 才是。CR2032 標稱 235mAh 是 0.19mA（15kΩ、21°C）量的；各家「最大連續電流」寫 3／6／10mA 都不一樣，當數量級看。TI 白皮書實測六家：<b>15mA vs 30mA 峰值容量只差 9%</b>，但雜牌電池只剩 <b>50%</b> 容量；<b>並 100µF 讓雜牌改善 &gt;40%</b>。IR 用到 140mAh 時約 <b>50Ω</b>，30mA 峰值的內阻上限約 <b>30Ω</b>（壓到 2.0V）。電容 ≈ I×t/ΔV（15mA×1ms÷0.2V=75µF → 取 100µF，緊貼電池座、耐壓 2× VDD）。低溫最狠：−20°C 內阻可 &gt;100Ω，5mA 脈衝掉 500mV → 冬天隨機重開、白天又正常。能推：RTC、電子紙、BLE 廣播；不能推：WiFi 80–240mA、馬達、蜂鳴器。</p>
+      <div><span class="tag">I×ESR</span><span class="tag">100µF</span><span class="tag">冬天重開</span><span class="tag">CR2477 1000mAh</span></div>
+    </div>
+    <div class="card" id="sk-latch">
+      <div class="sub">SOFT LATCH / POWER SWITCH</div>
+      <h3>soft-latch-power-switch</h3>
+      <p>deep sleep 再省也有 5–7µA；一顆 P-MOS 斷電開關關掉是 <b>nA 級</b>。所以「電池要放一年」的產品，最後一哩不是叫 MCU 睡更沉，是讓它<b>真的沒電</b>。標準電路：P-MOS 高側 + 閘極 100k 上拉（平常關）+ NPN 拉閘極（開）+ Vout 經 1M 回灌基極（<b>自鎖</b>）+ 第二顆 NPN 由 GPIO 拉掉基極（<b>關機</b>），基極再並 100nF 去彈跳。數字：關機 &lt;1µA（實測 sub-µA）、開機時上拉白吃 3.3V/100k = <b>33µA</b>、自鎖 2.6µA、按鍵基極電流 260µA、AO3401A 在 −2.5V 驅動 Rds(on) <b>85mΩ</b>。坑：MOS 漏電幾 mV 就讓它自己開（基極加 100k 下拉）、按一下跳好幾下是少了 RC、想讀同一顆按鍵讀不到（基極被 Vbe 夾在 0.7V）。不想自己接 12 個點 → MAX16150（待機 <b>&lt;20nA</b>、內建去彈跳、CLR 可關機）。</p>
+      <div><span class="tag">P-MOS 自鎖</span><span class="tag">&lt;1µA 關機</span><span class="tag">MAX16150 20nA</span><span class="tag">出貨真斷電</span></div>
     </div>
     <div class="card" id="sk-mfcc">
       <div class="sub">AUDIO FEATURES</div>
@@ -834,6 +850,9 @@
       <tr><td>超低 Iq LDO</td><td class="k">TPS7A02 25nA（shutdown 3nA）／MCP1700 1.6µA／AMS1117 5mA</td></tr>
       <tr><td>電表負擔電壓</td><td class="k">Fluke 87V mA 1.8mV/mA、µA 100µV/µA → 500mA 掉 0.9V</td></tr>
       <tr><td>待機暗電</td><td class="k">電源 LED 1.5mA（1kΩ）／100k+100k 分壓 21µA／上拉 10k 330µA</td></tr>
+      <tr><td>鈕扣電池本質</td><td class="k">CR2032 235mAh@0.19mA、內阻 <b>10–40Ω</b>（沒電 50–100Ω）、−20°C &gt;100Ω；CR2477 1000mAh／10.5g</td></tr>
+      <tr><td>鈕扣電池脈衝</td><td class="k">壓降 = I×ESR；15mA×30Ω = 450mV；30mA 峰值內阻上限 ≈30Ω（TI SWRA349）；100µF 讓雜牌容量 +40%</td></tr>
+      <tr><td>soft latch 關機</td><td class="k">&lt;1µA（BJT 漏電 femtoamp）；100k 閘極上拉 ON 時 33µA；自鎖 1M → 2.6µA；MAX16150 待機 &lt;20nA</td></tr>
       <tr><td>鹼性 AA 低溫</td><td class="k">22°C 2181mAh → −15°C 728mAh（<b>33%</b>）；鋰鐵仍有 97%</td></tr>
       <tr><td>鹼性 AA 大電流</td><td class="k">100mA 2608mAh → 500mA 1575mAh（60%）；鋰鐵 93%</td></tr>
       <tr><td>鋰電自放電</td><td class="k">1–2%/月 ＋ 保護板 3%/月（鹼性只有 2–3%/年）</td></tr>
@@ -1065,6 +1084,11 @@ cd ~/.hermes/profiles/wechat/skills/engineering/standby-leakage-audit/scripts
 python3 leak_budget.py
 python3 leak_budget.py --list
 
+# 鈕扣電池：壓降（I×ESR）／要多大的電容／能撐幾年
+cd ~/.hermes/profiles/wechat/skills/engineering/coin-cell-power-budget/scripts
+python3 coin_cell_check.py --cell CR2032 --avg-ma 0.02 --peak-ma 15 --pulse-ms 1
+python3 coin_cell_check.py --cell CR2032 --peak-ma 15 --esr 100
+
 # 維修：好板/壞板對地讀值比對（自動排序＋給下一步）
 cd ~/.hermes/profiles/wechat/skills/engineering/dead-board-triage/scripts
 python3 rail_triage.py --demo
@@ -1088,7 +1112,7 @@ python3 rail_triage.py --csv readings.csv --tol 0.3</code></pre>
 
   <div class="foot">
     <a href="/">← 回總入口</a><br>
-    最後更新 2026-12-02 · 六十本手冊由 Hermes Agent 小威工程師 維護
+    最後更新 2026-12-04 · 六十四本手冊由 Hermes Agent 小威工程師 維護
   </div>
 </div>
 <div id="toast"></div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 六十四本手冊 · 速查索引</title>
+<title>電子／機電 六十六本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -58,8 +58,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-04</div>
-  <h1>電子電路與機電：六十四本手冊</h1>
+  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-05</div>
+  <h1>電子電路與機電：六十六本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -247,11 +247,14 @@
       <tr><td>板子卡不進外殼、螺絲孔對不上</td><td class="k"><a class="jump" href="#sk-order">pcb-order-specs</a></td></tr>
       <tr><td>細間距要用 HASL 還是 ENIG</td><td class="k"><a class="jump" href="#sk-order">pcb-order-specs</a></td></tr>
       <tr><td>要拼板／V-cut／郵票孔怎麼設</td><td class="k"><a class="jump" href="#sk-order">pcb-order-specs</a></td></tr>
+      <tr><td>燒黑了看不出型號、103／01C 是幾歐姆</td><td class="k"><a class="jump" href="#sk-marking">smd-marking-codes</a></td></tr>
+      <tr><td>貼片電容沒字、鉭電容哪邊是正極</td><td class="k"><a class="jump" href="#sk-marking">smd-marking-codes</a></td></tr>
+      <tr><td>找不到同款料、抽屜裡只有「差不多」的</td><td class="k"><a class="jump" href="#sk-derate">component-substitution-derating</a></td></tr>
+      <tr><td>裝上去會動、出貨三個月後集體壞</td><td class="k"><a class="jump" href="#sk-derate">component-substitution-derating</a></td></tr>
+      <tr><td>5V 軌該用 6.3V 還是 10V 電容</td><td class="k"><a class="jump" href="#sk-derate">component-substitution-derating</a></td></tr>
     </tbody>
   </table>
-
-  <!-- 2 六十二本 -->
-  <h2 id="skills">② 六十四本手冊</h2>
+  <h2 id="skills">② 六十六本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -462,6 +465,18 @@
       <h3>soldering-joint-diagnosis</h3>
       <p>焊不上去九成是「熱進不去」或「表面氧化」，不是手不巧：錫橋導熱、三條件（乾淨／夠熱／助焊劑）、設定溫度表（有鉛 315–343°C、無鉛 371–400°C）、2–3 秒收手／5 秒停手、IPC-A-610 凹面 fillet 與「無鉛灰暗是正常」、8 個常見錯誤、拆件三招、貓項圈 180mΩ 冷焊實例。</p>
       <div><span class="tag">冷焊</span><span class="tag">假焊</span><span class="tag">Tg/Td</span></div>
+    </div>
+    <div class="card" id="sk-marking">
+      <div class="sub">MARKING / REPAIR</div>
+      <h3>smd-marking-codes</h3>
+      <p>板上印的不是名字，是<b>值×倍率</b>：最後一位是「補幾個 0」——<b>103</b>=10kΩ、<b>470</b>=47Ω（不是 470Ω！）、<b>100</b>=10Ω、<b>4702</b>=47kΩ、<b>01C</b>=10kΩ（EIA-96）、<b>68X</b>=49.9Ω、<b>R005</b>=5mΩ。陶瓷電容 <b>0402/0603/0805 幾乎全部沒字</b>（104=100nF 只在較大顆）；鉭電容 107C=100µF/16V，<b>條紋是正極（跟二極體相反，接反會起火）</b>。在電路裡量 0.1µF 會讀成 <b>2.5µF</b>（量到整條軌），要拆一端。IC 上兩個點是批號不是型號（EEVblog #1666, 2025）。附 <code>marking_decode.py</code>。</p>
+      <div><span class="tag">EIA-96</span><span class="tag">鉭極性</span><span class="tag">無標示 MLCC</span></div>
+    </div>
+    <div class="card" id="sk-derate">
+      <div class="sub">SUBSTITUTION / DERATING</div>
+      <h3>component-substitution-derating</h3>
+      <p>換料不是找「一樣大」，是找「一樣操」：<b>陶瓷用 60% 額定電壓、鉭 50%（&gt;85°C 只剩 33%）、聚合物 80%、電阻功率 60%／電壓 80%</b>（NASA EEE-INST-002, 2008）。所以 5V 軌要用 10V 陶瓷，不是 6.3V。DC bias 實算：10µF/6.3V X5R 在 5V 只剩 <b>2.9µF</b>（×0.40 bias ×0.85 溫度 ×0.9 老化，EPCI 2019）。<b>ESR 太低也會壞</b>：AMS1117 要 22µF 鉭／ESR ≤0.5Ω，換 MLCC 會振盪。鋁電解每降 10°C 壽命加倍（2000h/105°C 在 65°C ≈ 3.7 年）。紅線：回授電阻、時序 C0G、電流偵測、RF、安規、保險絲不可亂換。</p>
+      <div><span class="tag">降額 50%</span><span class="tag">DC bias</span><span class="tag">ESR 振盪</span></div>
     </div>
     <div class="card" id="sk-jst">
       <div class="sub">CONNECTOR</div>
@@ -857,6 +872,10 @@
       <tr><td>鹼性 AA 大電流</td><td class="k">100mA 2608mAh → 500mA 1575mAh（60%）；鋰鐵 93%</td></tr>
       <tr><td>鋰電自放電</td><td class="k">1–2%/月 ＋ 保護板 3%/月（鹼性只有 2–3%/年）</td></tr>
       <tr><td>量測儀器撐峰值</td><td class="k">並 100µF → 20mA 可撐 1.5ms（掉 0.3V）</td></tr>
+      <tr><td>電容降額（NASA）</td><td class="k">陶瓷 <b>60%</b>／鉭 MnO₂ <b>50%</b>（&gt;85°C 33%）／聚合物 80%；電阻功率 60%、電壓 80%（EEE-INST-002, 2008）</td></tr>
+      <tr><td>DC bias 實算</td><td class="k">10µF 6.3V X5R @5V → ×0.40 → ×0.85 溫 → ×0.9 老 → <b>2.9µF</b>（EPCI 2019）；0603 比 0805 慘</td></tr>
+      <tr><td>鋁電解壽命</td><td class="k">L = L0 × 2^((T_rated−T)/10)；2000h/105°C → 85°C 8kh／65°C 32kh（3.7 年）／45°C 128kh（14.6 年）</td></tr>
+      <tr><td>元件標示</td><td class="k">103=10kΩ／470=47Ω／104=100nF／01C=10kΩ／R005=5mΩ／107C=100µF 16V；鉭條紋＝正極</td></tr>
       <tr><td>峰值電容（1ms 掉 0.3V）</td><td class="k">100µF→30mA　470µF→141mA　1000µF→300mA</td></tr>
       <tr><td>馬達／繼電器</td><td class="k">獨立 100µF + 飛輪二極體</td></tr>
       <tr><td>TVS 反應 vs 其他</td><td class="k">TVS ps 級（首選）／齊納快但功率小（不是突波保護）／MOV ns 級但會老化（常串溫度保險絲）／GDT 太慢、只給高壓</td></tr>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 六十六本手冊 · 速查索引</title>
+<title>電子／機電 六十八本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -58,8 +58,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-05</div>
-  <h1>電子電路與機電：六十六本手冊</h1>
+  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-06</div>
+  <h1>電子電路與機電：六十八本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -252,9 +252,17 @@
       <tr><td>找不到同款料、抽屜裡只有「差不多」的</td><td class="k"><a class="jump" href="#sk-derate">component-substitution-derating</a></td></tr>
       <tr><td>裝上去會動、出貨三個月後集體壞</td><td class="k"><a class="jump" href="#sk-derate">component-substitution-derating</a></td></tr>
       <tr><td>5V 軌該用 6.3V 還是 10V 電容</td><td class="k"><a class="jump" href="#sk-derate">component-substitution-derating</a></td></tr>
+      <tr><td>賣一台到底賺多少、退貨算進去了嗎</td><td class="k"><a class="jump" href="#sk-warranty">warranty-reserve-and-returns</a></td></tr>
+      <tr><td>客人 7 天內退貨，來回運費誰付</td><td class="k"><a class="jump" href="#sk-warranty">warranty-reserve-and-returns</a></td></tr>
+      <tr><td>保固要寫一年還是兩年、電池算不算</td><td class="k"><a class="jump" href="#sk-warranty">warranty-reserve-and-returns</a></td></tr>
+      <tr><td>一件退貨到底吃掉多少錢、備品要留幾台</td><td class="k"><a class="jump" href="#sk-warranty">warranty-reserve-and-returns</a></td></tr>
+      <tr><td>貓項圈會不會勒死貓、扣具要多鬆</td><td class="k"><a class="jump" href="#sk-collar">cat-collar-safety-and-loss</a></td></tr>
+      <tr><td>項圈一直被貓弄掉、客人一直退</td><td class="k"><a class="jump" href="#sk-collar">cat-collar-safety-and-loss</a></td></tr>
+      <tr><td>電子模組要縫死在織帶還是做可拆</td><td class="k"><a class="jump" href="#sk-collar">cat-collar-safety-and-loss</a></td></tr>
+      <tr><td>說明書要寫哪些警告標示（消保法 §7）</td><td class="k"><a class="jump" href="#sk-collar">cat-collar-safety-and-loss</a></td></tr>
     </tbody>
   </table>
-  <h2 id="skills">② 六十六本手冊</h2>
+  <h2 id="skills">② 六十八本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -651,6 +659,18 @@
       <h3>pcb-order-specs</h3>
       <p>下單每個欄位都在問「你能接受多大誤差」：板厚 1.6mm 公差 <b>±10%</b>（實際 1.44～1.76，外殼卡槽要做 1.85）、線寬 <b>±20%</b>（畫 0.10 → 實際 0.08）、外形 V-cut <b>±0.4mm</b> vs CNC 精密 ±0.1。表面處理是重點：0.5mm 腳距／BGA／測試點<b>一定要 ENIG</b>，HASL 的錫瘤直接連錫。拼板：V-cut 只能直線、0.4mm 板不能用、元件離切線 ≥3mm（MLCC 3.18mm 且長邊平行）。小於 70×70 要拼板＋工藝邊，fiducial 離板邊 ≥3.85mm。</p>
       <div><span class="tag">板厚 ±10%</span><span class="tag">ENIG vs HASL</span><span class="tag">V-cut ±0.4</span><span class="tag">郵票孔</span><span class="tag">工藝邊</span></div>
+    </div>
+    <div class="card" id="sk-warranty">
+      <div class="sub">AFTER-SALES / 售後成本</div>
+      <h3>warranty-reserve-and-returns</h3>
+      <p>售價扣掉料錢<b>還不是你的錢</b>：7 天退貨是法定成本（消保法 §19，不必理由、<b>退回運費賣家付</b>，蝦皮只補 3 筆/月、每筆上限 60 元），而且<b>一件退貨吃掉售價 27~30%</b>（Optoro 2024／CNBC 2025）——不是只有運費，還有已花掉的廣告費。美國線上退貨率 <b>19.3%</b>、整體 15.8%（NRF 2025）；自有網站 &lt;1%、Amazon 6~8%（CNBC 2025 訪談）。保固準備金：大廠提列營收 <b>1.8~1.9%</b>（Warranty Week, 2005, 900 家），小品牌用售價 3%+2%。維修門檻 50% 法則（美軍 65%），但拆機工時 &gt;300 或殼拆不回就<b>直接換新</b>。項圈實算：每台留 <b>41 元</b>、50 台要留 <b>2,056</b>。附 <code>warranty_cost.py</code>。</p>
+      <div><span class="tag">消保法 §19</span><span class="tag">退貨 27~30%</span><span class="tag">1.8% 準備金</span><span class="tag">50% 法則</span><span class="tag">意外險是商品</span></div>
+    </div>
+    <div class="card" id="sk-collar">
+      <div class="sub">WEARABLE / 貓項圈安全</div>
+      <h3>cat-collar-safety-and-loss</h3>
+      <p>貓項圈的第一約束不是省電，是<b>「拉力 1.5~2.5 kgf 要自己斷開」</b>；第二個是<b>「斷開後掉的那段要便宜」</b>。因為掛 GPS 的 breakaway 項圈 <b>7 天 21% 被弄掉</b>（Hanmer 2017）、6 個月至少掉一次 <b>39%</b>（Lord 2010, 538 隻）。所以模組縫死＝一年賠 2.5 萬；做成可拆＋賣織帶＝<b>年賺 2,852</b>。風險數字：勾卡事件 3.3%、獸醫端傷害 0.33%、<b>金屬螺栓項圈 34 隻死 3 隻（9%）</b>（Subacz 2008）、彈性織帶 6 個月磨損 60%。<b>業界沒有 ASTM/ISO 脫離力標準</b>（查無），要自己量 0/45/90 度。重量：整條 ≤20 g（「體重 5%」對貓不適用，4 kg 算 200 g）。附 <code>collar_loss_cost.py</code>。</p>
+      <div><span class="tag">breakaway 1.5~2.5 kgf</span><span class="tag">7 天掉 21%</span><span class="tag">模組可拆</span><span class="tag">≤20 g</span><span class="tag">消保法 §7</span></div>
     </div>
   </div>
 
@@ -1111,7 +1131,17 @@ python3 coin_cell_check.py --cell CR2032 --peak-ma 15 --esr 100
 # 維修：好板/壞板對地讀值比對（自動排序＋給下一步）
 cd ~/.hermes/profiles/wechat/skills/engineering/dead-board-triage/scripts
 python3 rail_triage.py --demo
-python3 rail_triage.py --csv readings.csv --tol 0.3</code></pre>
+python3 rail_triage.py --csv readings.csv --tol 0.3
+
+# 售後成本：一件退貨多少錢、保固準備金、備品、意外險
+cd ~/.hermes/profiles/wechat/skills/business/warranty-reserve-and-returns/scripts
+python3 warranty_cost.py
+python3 warranty_cost.py --price 1490 --cost 640 --return-rate 0.05 --batch 50
+
+# 貓項圈：重量上限、縫死 vs 可拆 vs 賣織帶、7 天內掉落的退貨衝擊
+cd ~/.hermes/profiles/wechat/skills/engineering/cat-collar-safety-and-loss/scripts
+python3 collar_loss_cost.py
+python3 collar_loss_cost.py --modules 100 --loss-rate 0.40 --cat-weight 4.5</code></pre>
   <p class="hint">實測：<code>PI 無抗飽和 → 超調 23.7%</code>　<code>加上抗飽和 → 3.2%</code>（目標 150 rad/s、電流上限 2A、取樣 1 ms）</p>
 
   <!-- 6 書 -->
@@ -1131,7 +1161,7 @@ python3 rail_triage.py --csv readings.csv --tol 0.3</code></pre>
 
   <div class="foot">
     <a href="/">← 回總入口</a><br>
-    最後更新 2026-12-04 · 六十四本手冊由 Hermes Agent 小威工程師 維護
+    最後更新 2026-12-06 · 六十八本手冊由 Hermes Agent 小威工程師 維護
   </div>
 </div>
 <div id="toast"></div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 六十八本手冊 · 速查索引</title>
+<title>電子／機電 七十本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -58,8 +58,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-06</div>
-  <h1>電子電路與機電：六十八本手冊</h1>
+  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-07</div>
+  <h1>電子電路與機電：七十本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -172,6 +172,8 @@
       <tr><td>充電 IC 好燙、1A 充不到</td><td class="k"><a class="jump" href="#sk-charge">li-ion-charging-and-power-path</a></td></tr>
       <tr><td>USB-C 插 C-to-C 線沒反應、A-to-C 才通</td><td class="k"><a class="jump" href="#sk-usbc">usb-c-5v-power-input</a></td></tr>
       <tr><td>USB-C 只拿 5V 要怎麼接、要不要 PD</td><td class="k"><a class="jump" href="#sk-usbc">usb-c-5v-power-input</a></td></tr>
+      <tr><td>要讓充電器吐 9V／12V／20V（PD 誘騙）</td><td class="k"><a class="jump" href="#sk-pd">usb-c-pd-trigger</a></td></tr>
+      <tr><td>電池電壓都正常、一用力就重開（內阻／brownout）</td><td class="k"><a class="jump" href="#sk-ir">battery-internal-resistance-test</a></td></tr>
       <tr><td>datasheet 寫 16 位元，卻量不出小變化</td><td class="k"><a class="jump" href="#sk-noise">sensor-noise-floor</a></td></tr>
       <tr><td>我這個訊號到底看不看得到（SNR 夠不夠）</td><td class="k"><a class="jump" href="#sk-noise">sensor-noise-floor</a></td></tr>
       <tr><td>要選 ADC：ESP32 內建還是 ADS1115</td><td class="k"><a class="jump" href="#sk-noise">sensor-noise-floor</a></td></tr>
@@ -262,7 +264,7 @@
       <tr><td>說明書要寫哪些警告標示（消保法 §7）</td><td class="k"><a class="jump" href="#sk-collar">cat-collar-safety-and-loss</a></td></tr>
     </tbody>
   </table>
-  <h2 id="skills">② 六十八本手冊</h2>
+  <h2 id="skills">② 七十本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -426,6 +428,12 @@
       <p>保護板只是「開關」：過充 4.28V、過放 <b>2.4V</b>（韌體要自己在 3.2V 關機）、過流靠量 MOS 壓降 0.15V → 8205A 兩顆串 50mΩ ＝ <b>3.0A</b> 跳，電池剩 3.0V 時變 <b>2.34A</b>，這就是「充飽能用、快沒電一動就斷」。它不會平衡（2S 也多半不會）、不會擋反接、不會充電。PCM vs BMS 差異表＋驗收四步。</p>
       <div><span class="tag">DW01</span><span class="tag">8205A</span><span class="tag">跳脫電流實算</span><span class="tag">PCM≠BMS</span></div>
     </div>
+    <div class="card" id="sk-ir">
+      <div class="sub">BATTERY IR</div>
+      <h3>battery-internal-resistance-test</h3>
+      <p>內阻是<b>「水管口徑」不是「水塔存量」</b>：同一顆 LG HG2，AC 1kHz 標 ≤20mΩ、DC 標 24~26mΩ、電表＋1Ω 負載量到 15mΩ——三個數字全都對。三用電表讀 4.1V 誤差就 ±20mV，<b>ΔV 只有 60mV 時內阻誤差 ±75%</b> → 只能跟自己比，要壓降 ≥300mV 或 4.5 位電表才可信。五個誤判來源：鱷魚夾 +10~50mΩ、保護板 8205A +44~50mΩ、SoC 不同、剛充完、低溫。附 <code>battery_ir.py</code>（measure／plan／peak／compare，已實跑）。</p>
+      <div><span class="tag">DCIR vs ACIR</span><span class="tag">誤差 ±75%</span><span class="tag">baseline 比較</span></div>
+    </div>
     <div class="card" id="sk-decoup">
       <div class="sub">DECOUPLING</div>
       <h3>decoupling-cap-placement</h3>
@@ -527,6 +535,12 @@
       <h3>usb-c-5v-power-input</h3>
       <p>CC1／CC2 各一顆 5.1k 到地，少一顆 C-to-C 線就 0V（A-to-C 卻能動）。兩顆不可短路（Pi 4 的錯→ e-marker 線給 0V）、只接 5.1k 最多 3A 視 source、要 9V 以上必須 PD、VBUS 電容別超過 10µF。</p>
       <div><span class="tag">5.1k Rd</span><span class="tag">e-marker</span><span class="tag">inrush</span></div>
+    </div>
+    <div class="card" id="sk-pd">
+      <div class="sub">USB-C PD</div>
+      <h3>usb-c-pd-trigger</h3>
+      <p>充電器預設只給 5V，要高壓得在 <b>CC 線</b>上「開口要」：CH224K 一顆 IC ＋ CFG1 對地電阻（6.8k=9V／24k=12V／56k=15V／<b>空接=20V</b>），支援 PD3.0＋BC1.2、4~22V、100W。最狠的坑：電平模式下 MCU 還沒起來、CFG1 懸空 → <b>直接請求 20V，後級 5V 全燒</b>（WCH datasheet 明文警告）。其他四個：充電器沒那檔就要不到、設 3A 但電源不夠會拿到錯電壓（Adafruit）、&gt;3A 要 E-Mark 線、誘騙模組本身沒有 OVP／OCP／軟啟動。</p>
+      <div><span class="tag">CH224K</span><span class="tag">HUSB238</span><span class="tag">20V 陷阱</span></div>
     </div>
     <div class="card" id="sk-noise">
       <div class="sub">SENSOR NOISE</div>
@@ -1161,7 +1175,7 @@ python3 collar_loss_cost.py --modules 100 --loss-rate 0.40 --cat-weight 4.5</cod
 
   <div class="foot">
     <a href="/">← 回總入口</a><br>
-    最後更新 2026-12-06 · 六十八本手冊由 Hermes Agent 小威工程師 維護
+    最後更新 2026-12-06 · 七十本手冊由 Hermes Agent 小威工程師 維護
   </div>
 </div>
 <div id="toast"></div>

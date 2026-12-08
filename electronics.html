@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 七十本手冊 · 速查索引</title>
+<title>電子／機電 七十二本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -58,8 +58,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-07</div>
-  <h1>電子電路與機電：七十本手冊</h1>
+  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-08</div>
+  <h1>電子電路與機電：七十二本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -174,6 +174,12 @@
       <tr><td>USB-C 只拿 5V 要怎麼接、要不要 PD</td><td class="k"><a class="jump" href="#sk-usbc">usb-c-5v-power-input</a></td></tr>
       <tr><td>要讓充電器吐 9V／12V／20V（PD 誘騙）</td><td class="k"><a class="jump" href="#sk-pd">usb-c-pd-trigger</a></td></tr>
       <tr><td>電池電壓都正常、一用力就重開（內阻／brownout）</td><td class="k"><a class="jump" href="#sk-ir">battery-internal-resistance-test</a></td></tr>
+      <tr><td>要量溫濕度、DHT22 和 SHT30 讀值不一樣</td><td class="k"><a class="jump" href="#sk-humid">humidity-sensing</a></td></tr>
+      <tr><td>濕度偏低 10%、卡在 99% 下不來、要不要校正</td><td class="k"><a class="jump" href="#sk-humid">humidity-sensing</a></td></tr>
+      <tr><td>貓砂盆有沒有尿，能用溫濕度判斷嗎</td><td class="k"><a class="jump" href="#sk-humid">humidity-sensing</a></td></tr>
+      <tr><td>裝置到底吃多少電、待機是不是真的關掉了</td><td class="k"><a class="jump" href="#sk-current">current-sensing</a></td></tr>
+      <tr><td>馬達卡住要怎麼知道（堵轉偵測）</td><td class="k"><a class="jump" href="#sk-current">current-sensing</a></td></tr>
+      <tr><td>INA219 還是 ACS712、shunt 電阻要多大才不會燒</td><td class="k"><a class="jump" href="#sk-current">current-sensing</a></td></tr>
       <tr><td>datasheet 寫 16 位元，卻量不出小變化</td><td class="k"><a class="jump" href="#sk-noise">sensor-noise-floor</a></td></tr>
       <tr><td>我這個訊號到底看不看得到（SNR 夠不夠）</td><td class="k"><a class="jump" href="#sk-noise">sensor-noise-floor</a></td></tr>
       <tr><td>要選 ADC：ESP32 內建還是 ADS1115</td><td class="k"><a class="jump" href="#sk-noise">sensor-noise-floor</a></td></tr>
@@ -264,7 +270,7 @@
       <tr><td>說明書要寫哪些警告標示（消保法 §7）</td><td class="k"><a class="jump" href="#sk-collar">cat-collar-safety-and-loss</a></td></tr>
     </tbody>
   </table>
-  <h2 id="skills">② 七十本手冊</h2>
+  <h2 id="skills">② 七十二本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -433,6 +439,18 @@
       <h3>battery-internal-resistance-test</h3>
       <p>內阻是<b>「水管口徑」不是「水塔存量」</b>：同一顆 LG HG2，AC 1kHz 標 ≤20mΩ、DC 標 24~26mΩ、電表＋1Ω 負載量到 15mΩ——三個數字全都對。三用電表讀 4.1V 誤差就 ±20mV，<b>ΔV 只有 60mV 時內阻誤差 ±75%</b> → 只能跟自己比，要壓降 ≥300mV 或 4.5 位電表才可信。五個誤判來源：鱷魚夾 +10~50mΩ、保護板 8205A +44~50mΩ、SoC 不同、剛充完、低溫。附 <code>battery_ir.py</code>（measure／plan／peak／compare，已實跑）。</p>
       <div><span class="tag">DCIR vs ACIR</span><span class="tag">誤差 ±75%</span><span class="tag">baseline 比較</span></div>
+    </div>
+    <div class="card" id="sk-humid">
+      <div class="sub">HUMIDITY</div>
+      <h3>humidity-sensing</h3>
+      <p>RH 是<b>分母會變的百分比</b>：升溫 1°C，濕度自己掉 <b>3.0~4.8 點</b>（20–35°C，本機計算；密封盒 +5°C 就從 70% 變 53%）。所以「讀值怪」先懷疑溫度、再懷疑感測器。選型三條：電池 → BME280（sleep <b>0.1µA</b>）或 HDC1080（<b>100nA</b>）；要快 → BME280 τ63 <b>1s</b>（SHT30 要 8s）；要準 → HDC1080（實測最貼 75% 鹽水標準）。DHT22 能用，但 2s 才問一次、3.3V 線長 ≤<b>100cm</b>、待機 15~50µA。所有濕度感測器每年漂 ±0.5%RH → 食鹽飽和 <b>75.29%RH</b>（Greenspan 1977／ASTM E104）自己校。貓砂盆別用濕度判尿，用重量或氨氣。</p>
+      <div><span class="tag">RH 溫度係數</span><span class="tag">鹽水校正</span><span class="tag">待機電流</span><span class="tag">貓砂盆</span></div>
+    </div>
+    <div class="card" id="sk-current">
+      <div class="sub">CURRENT SENSE</div>
+      <h3>current-sensing</h3>
+      <p>三種量法：分流（準、會發熱、共地）、霍爾（隔離、怕磁鐵）、CT（只能 AC）。<b>第一件事算 shunt 功率 I²R</b>：0.1Ω 滿檔 3.2A ＝ <b>1.02W</b>（0603 直接燒）、2A 就 0.4W。INA219 LSB 固定 <b>10µV</b>、bus 0–26V、bus LSB 4mV、0.5%（TI SBOS448G）；0.1Ω → 0.1mA，0.01Ω 的 100µV offset ＝ <b>10mA 假電流</b>。ACS712 不管 5A 或 20A 版，雜訊換算都是 <b>110mA</b>（21/11 mVpp ÷ 靈敏度）→ 量 300mA 以下沒意義。貓砂盆堵轉偵測用 INA219，別用 ACS712。</p>
+      <div><span class="tag">I²R</span><span class="tag">Kelvin 四線</span><span class="tag">雜訊 110mA</span><span class="tag">堵轉偵測</span></div>
     </div>
     <div class="card" id="sk-decoup">
       <div class="sub">DECOUPLING</div>
@@ -1147,6 +1165,18 @@ cd ~/.hermes/profiles/wechat/skills/engineering/dead-board-triage/scripts
 python3 rail_triage.py --demo
 python3 rail_triage.py --csv readings.csv --tol 0.3
 
+# 濕度：露點／絕對濕度／升溫後 RH 掉多少／鹽水校正偏移
+cd ~/.hermes/profiles/wechat/skills/engineering/humidity-sensing/scripts
+python3 rh_calc.py dew 25 60
+python3 rh_calc.py heat 25 70 5
+python3 rh_calc.py table
+
+# 電流：shunt 選型（解析度／瓦數）、INA219 校準值
+cd ~/.hermes/profiles/wechat/skills/engineering/current-sensing/scripts
+python3 shunt_calc.py pick 3.2
+python3 shunt_calc.py check 0.1 2.0
+python3 shunt_calc.py ina 0.1 0.0001
+
 # 售後成本：一件退貨多少錢、保固準備金、備品、意外險
 cd ~/.hermes/profiles/wechat/skills/business/warranty-reserve-and-returns/scripts
 python3 warranty_cost.py
@@ -1175,7 +1205,7 @@ python3 collar_loss_cost.py --modules 100 --loss-rate 0.40 --cat-weight 4.5</cod
 
   <div class="foot">
     <a href="/">← 回總入口</a><br>
-    最後更新 2026-12-06 · 七十本手冊由 Hermes Agent 小威工程師 維護
+    最後更新 2026-12-08 · 七十二本手冊由 Hermes Agent 小威工程師 維護
   </div>
 </div>
 <div id="toast"></div>

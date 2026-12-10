@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 七十六本手冊 · 速查索引</title>
+<title>電子／機電 七十八本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -58,8 +58,8 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-09</div>
-  <h1>電子電路與機電：七十六本手冊</h1>
+  <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-11</div>
+  <h1>電子電路與機電：七十八本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -138,6 +138,9 @@
       <tr><td>藍牙開著，待機從 10µA 變 30mA</td><td class="k"><a class="jump" href="#sk-ble">ble-power-tuning</a></td></tr>
       <tr><td>常時廣播、保持連線、還是醒來才傳</td><td class="k"><a class="jump" href="#sk-ble">ble-power-tuning</a></td></tr>
       <tr><td>手機連上後耗電暴增（參數被改掉）</td><td class="k"><a class="jump" href="#sk-ble">ble-power-tuning</a></td></tr>
+      <tr><td>降到 80MHz 到底省多少、降壓值不值得</td><td class="k"><a class="jump" href="#sk-cv2f">power-scaling-cv2f</a></td></tr>
+      <tr><td>電池充飽收起來，半年後客人說沒電</td><td class="k"><a class="jump" href="#sk-storage">battery-storage-self-discharge</a></td></tr>
+      <tr><td>出貨／空運電池要充到幾 %、能不能放冰箱</td><td class="k"><a class="jump" href="#sk-storage">battery-storage-self-discharge</a></td></tr>
       <tr><td>穩壓輸出抖、電容換了就振盪</td><td class="k"><a class="jump" href="#sk-power">ldo-vs-buck-which-to-use</a></td></tr>
       <tr><td>馬達一動 MCU 就重啟</td><td class="k"><a class="jump" href="#sk-tree">power-tree-design</a></td></tr>
       <tr><td>USB 插著電池還掉電</td><td class="k"><a class="jump" href="#sk-tree">power-tree-design</a></td></tr>
@@ -283,7 +286,7 @@
       <tr><td>說明書要寫哪些警告標示（消保法 §7）</td><td class="k"><a class="jump" href="#sk-collar">cat-collar-safety-and-loss</a></td></tr>
     </tbody>
   </table>
-  <h2 id="skills">② 七十六本手冊</h2>
+  <h2 id="skills">② 七十八本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -518,6 +521,18 @@
       <h3>ble-power-tuning</h3>
       <p>BLE 耗電＝每則電荷×發生頻率，不是訊號強度：同樣每秒廣播一次，nRF52840 <b>7µA</b>、ESP32-C3 <b>35mA</b>（5,000 倍）。三個旋鈕（廣播 20ms–10.24s、CI 7.5ms–4s ＋ slave latency、TX power 只省 34%）、Apple 規則（CI ≥15ms 且為 15 倍數、latency ≤30、timeout 2–6s、CI×(lat+1) ≤2s）、ESP32 modem sleep <b>預設關</b>（97→42mA）、XIAO S3 無 32.768kHz → light sleep 2mA。架構 C「一天醒 4 次」只 20µA。附 ble_budget.py 與貓項圈實算。</p>
       <div><span class="tag">advertising</span><span class="tag">CI/latency</span><span class="tag">µC/事件</span></div>
+    </div>
+    <div class="card" id="sk-cv2f">
+      <div class="sub">POWER SCALING</div>
+      <h3>power-scaling-cv2f</h3>
+      <p>省電三旋鈕：P = α·C·V²·f + V·I_leak。<b>電壓是平方</b>（3.3→1.8V 動態功耗剩 0.30、5→3.3V 剩 0.44，但 3.3→3.0V 只省 17%，不值得改板）。<b>頻率不是等比例</b>：ESP32-S3 modem-sleep 40MHz 18.7mA → 240MHz 66.2mA，6 倍頻率只 3.5 倍電流；兩點回推 I = <b>9.2mA 固定開銷 + 0.238mA/MHz</b>，那 9.2mA 降頻永遠降不掉（datasheet v2.2 Table 5-9）。MCU 內部降壓也只省 5%（STM32L476 Range1 0.117 vs Range2 0.111 mA/MHz，ST DM00148033）。順序：先關（睡）→ 再斷（load switch）→ 再降頻 → 最後降壓；驗收看<b>平均電流</b>，不是待機電流。附 <code>power_scaling.py</code>（ratio／fit／avg，已實跑）。</p>
+      <div><span class="tag">V² 平方</span><span class="tag">6× 頻率只 3.5× 電流</span><span class="tag">9.2mA 固定開銷</span><span class="tag">3.3→3.0V 只省 17%</span><span class="tag">平均電流驗收</span></div>
+    </div>
+    <div class="card" id="sk-storage">
+      <div class="sub">BATTERY STORAGE</div>
+      <h3>battery-storage-self-discharge</h3>
+      <p>電池同時在做兩件事：電漏掉（充得回來）＋容量永久變少（回不來），兩件都被<b>滿電</b>和<b>高溫</b>放大。同樣放一年：25°C 滿電剩 <b>80%</b>、40°C 剩 <b>65%</b>、60°C 三個月就剩 60%；改 40% 電量放 25°C 是 <b>96%</b>（BU-808 Table 3, 2023-10）。自放電實務 <b>4~5%/月</b>（1~2% ＋保護板 3%）。所以庫存要 <b>40~60%、陰涼、乾</b>，每 3 個月量一次；每降 0.1V 充電上限壽命約差一倍（4.20V 300~500 次 → 3.92V 1,200~2,000 次）。空運：單獨寄鋰電 SoC <b>≤30%</b>（IATA PI965），2026-01-01 起與設備同包也比照。低於 2.0V 銅溶解、永久壞。附 <code>storage_calc.py</code>（soc／drift／shelf，已實跑）。</p>
+      <div><span class="tag">滿電 40°C 剩 65%</span><span class="tag">4~5%/月</span><span class="tag">庫存 40~60%</span><span class="tag">空運 ≤30%</span><span class="tag">別放到 0V</span></div>
     </div>
     <div class="card" id="sk-solder">
       <div class="sub">SOLDERING</div>
@@ -1261,7 +1276,7 @@ python3 collar_loss_cost.py --modules 100 --loss-rate 0.40 --cat-weight 4.5</cod
 
   <div class="foot">
     <a href="/">← 回總入口</a><br>
-    最後更新 2026-12-10 · 七十六本手冊由 Hermes Agent 小威工程師 維護
+    最後更新 2026-12-11 · 七十八本手冊由 Hermes Agent 小威工程師 維護
   </div>
 </div>
 <div id="toast"></div>

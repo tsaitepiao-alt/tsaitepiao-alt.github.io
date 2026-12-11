@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>電子／機電 七十八本手冊 · 速查索引</title>
+<title>電子／機電 八十本手冊 · 速查索引</title>
 <meta name="description" content="電子電路、數位邏輯、馬達選型、控制系統、成本與通路 — 一句話找到該用哪本手冊，附公式速查與常用數字">
 <style>
   :root{--bg:#0f1116;--card:#161a21;--line:#242a33;--acc:#e8734a;--lime:#cbf24c;--fg:#eef2f7;--dim:#98a2b3;--mono:ui-monospace,Menlo,monospace}
@@ -59,7 +59,7 @@
 <body>
 <div class="wrap">
   <div class="eb">ELECTRONICS / MECHATRONICS · 2026-12-11</div>
-  <h1>電子電路與機電：七十八本手冊</h1>
+  <h1>電子電路與機電：八十本手冊</h1>
   <p class="lead">先查「症狀」，再翻手冊。全部是 agent 會自動載入的 skill，<b>問一句就會用</b>。</p>
 
   <input id="q" placeholder="搜尋：發燙 / PID / I²C / 扭矩 / 74HC …">
@@ -141,6 +141,10 @@
       <tr><td>降到 80MHz 到底省多少、降壓值不值得</td><td class="k"><a class="jump" href="#sk-cv2f">power-scaling-cv2f</a></td></tr>
       <tr><td>電池充飽收起來，半年後客人說沒電</td><td class="k"><a class="jump" href="#sk-storage">battery-storage-self-discharge</a></td></tr>
       <tr><td>出貨／空運電池要充到幾 %、能不能放冰箱</td><td class="k"><a class="jump" href="#sk-storage">battery-storage-self-discharge</a></td></tr>
+      <tr><td>貼片板要自己烤：立碑、假焊、整片錫珠</td><td class="k"><a class="jump" href="#sk-reflow">reflow-profile-and-solder-paste</a></td></tr>
+      <tr><td>錫膏／鋼網怎麼選（0201 一直少錫）</td><td class="k"><a class="jump" href="#sk-reflow">reflow-profile-and-solder-paste</a></td></tr>
+      <tr><td>焊完要不要洗板、洗完反而漏電</td><td class="k"><a class="jump" href="#sk-clean">board-cleaning-and-flux-residue</a></td></tr>
+      <tr><td>貼身裝置戴一週就沒電（板面漏電）</td><td class="k"><a class="jump" href="#sk-clean">board-cleaning-and-flux-residue</a></td></tr>
       <tr><td>穩壓輸出抖、電容換了就振盪</td><td class="k"><a class="jump" href="#sk-power">ldo-vs-buck-which-to-use</a></td></tr>
       <tr><td>馬達一動 MCU 就重啟</td><td class="k"><a class="jump" href="#sk-tree">power-tree-design</a></td></tr>
       <tr><td>USB 插著電池還掉電</td><td class="k"><a class="jump" href="#sk-tree">power-tree-design</a></td></tr>
@@ -286,7 +290,7 @@
       <tr><td>說明書要寫哪些警告標示（消保法 §7）</td><td class="k"><a class="jump" href="#sk-collar">cat-collar-safety-and-loss</a></td></tr>
     </tbody>
   </table>
-  <h2 id="skills">② 七十八本手冊</h2>
+  <h2 id="skills">② 八十本手冊</h2>
   <div class="grid two">
     <div class="card" id="sk-analog">
       <div class="sub">ANALOG</div>
@@ -756,9 +760,20 @@
       <p>貓項圈的第一約束不是省電，是<b>「拉力 1.5~2.5 kgf 要自己斷開」</b>；第二個是<b>「斷開後掉的那段要便宜」</b>。因為掛 GPS 的 breakaway 項圈 <b>7 天 21% 被弄掉</b>（Hanmer 2017）、6 個月至少掉一次 <b>39%</b>（Lord 2010, 538 隻）。所以模組縫死＝一年賠 2.5 萬；做成可拆＋賣織帶＝<b>年賺 2,852</b>。風險數字：勾卡事件 3.3%、獸醫端傷害 0.33%、<b>金屬螺栓項圈 34 隻死 3 隻（9%）</b>（Subacz 2008）、彈性織帶 6 個月磨損 60%。<b>業界沒有 ASTM/ISO 脫離力標準</b>（查無），要自己量 0/45/90 度。重量：整條 ≤20 g（「體重 5%」對貓不適用，4 kg 算 200 g）。附 <code>collar_loss_cost.py</code>。</p>
       <div><span class="tag">breakaway 1.5~2.5 kgf</span><span class="tag">7 天掉 21%</span><span class="tag">模組可拆</span><span class="tag">≤20 g</span><span class="tag">消保法 §7</span></div>
     </div>
+    <div class="card" id="sk-reflow">
+      <div class="sub">SMT / 回流焊</div>
+      <h3>reflow-profile-and-solder-paste</h3>
+      <p>回流焊不是「拿去烤」，是<b>照四段曲線走</b>。SAC305 熔點 <b>217–218°C</b>、峰值 <b>230–245°C</b>、液相以上 <b>45–75s</b>、升溫 ≤2~3°C/s、冷卻 <b>≤4°C/s</b>（AIM NC258 TDS rev.14）。鋼網兩條硬規則：<b>面積比 (L×W)/(2(L+W)T) ≥ 0.66、寬深比 ≥1.5</b>（IPC-7525B）——0201 用 0.12mm 鋼網面積比只有 <b>0.57</b>，一定少錫。立碑不是「零件歪了」，是<b>兩端熔的時間不一樣</b>：一端先熔，表面張力把 0402 拉站起來；解法是加長 soak、焊盤接大銅面要 thermal relief。烤箱派最大錯誤：<b>面板溫度 ≠ 板面溫度</b>，一定要 K 型熱電偶貼板實測。附 <code>reflow_check.py</code>（曲線體檢＋鋼網試算，已實跑）。</p>
+      <div><span class="tag">217°C 液線</span><span class="tag">TAL 45~75s</span><span class="tag">面積比 ≥0.66</span><span class="tag">0201 要 0.10mm</span><span class="tag">熱電偶實測</span></div>
+    </div>
+    <div class="card" id="sk-clean">
+      <div class="sub">CLEANING / 洗板殘留</div>
+      <h3>board-cleaning-and-flux-residue</h3>
+      <p><b>「免洗」不等於「不用洗」</b>——免洗只是殘留不腐蝕，它照樣吸水。三個條件湊齊就長錫鬚：<b>水膜（60% RH 就 3 層水分子）＋離子＋電壓</b>（Kester ICSR 2016）。數字：ROSE 離子污染上限 <b>1.56 µg NaCl/cm²</b>（J-STD-001／2.3.25）、SIR 判準 <b>85/85、50V、≥100 MΩ</b>（2.6.3.7）、NaCl 在 <b>RH&gt;80%</b> 開始長 dendrite。手洗永遠洗不到 SMD 底下；便宜 flux 遇 IPA 反而<b>導電度上升</b>；水洗型只能用 DI 水（導電度 &lt;10 µS/cm）。禁區：<b>MEMS 麥克風明文禁洗禁超音波</b>（Knowles MM20 Rev.A 2018）→ 順序改成先洗板最後才貼 mic。</p>
+      <div><span class="tag">1.56 µg/cm²</span><span class="tag">85/85 ≥100 MΩ</span><span class="tag">60% RH 就有水膜</span><span class="tag">IPA 越洗越糟</span><span class="tag">MEMS 禁洗</span></div>
+    </div>
   </div>
 
-  <!-- 3 公式 -->
   <h2>③ 公式速查</h2>
   <table id="t-formula">
     <thead><tr><th>主題</th><th>公式</th></tr></thead>
@@ -767,6 +782,8 @@
       <tr><td>功率</td><td class="k">P = V·I = I²R = V²/R</td></tr>
       <tr><td>分壓</td><td class="k">Vout = Vin·R2/(R1+R2)</td></tr>
       <tr><td>LED 限流</td><td class="k">R = (Vs − Vf) / If</td></tr>
+      <tr><td>鋼網面積比（≥0.66）</td><td class="k">AR = (L·W) / (2(L+W)·T)</td></tr>
+      <tr><td>回流液相時間</td><td class="k">TAL = 溫度 &gt;217°C 的秒數（45~75s）</td></tr>
       <tr><td>待機月消耗</td><td class="k">mAh/月 = µA × 0.72（×720h÷1000）</td></tr>
       <tr><td>燒機加速倍率</td><td class="k">AF = exp[(Ea/k)(1/Tuse − 1/Ttest)]　Ea 0.7、25°C 起：40°C <b>3.7×</b>、50°C 8.2×、85°C 96×</td></tr>
       <tr><td>零失敗的不良率上限</td><td class="k">p₉₅ ≈ 3/n　30 台 → <b>9.5%</b>、100 台 → 3%、300 台 → 1%</td></tr>
@@ -1276,7 +1293,7 @@ python3 collar_loss_cost.py --modules 100 --loss-rate 0.40 --cat-weight 4.5</cod
 
   <div class="foot">
     <a href="/">← 回總入口</a><br>
-    最後更新 2026-12-11 · 七十八本手冊由 Hermes Agent 小威工程師 維護
+    最後更新 2026-12-12 · 八十本手冊由 Hermes Agent 小威工程師 維護
   </div>
 </div>
 <div id="toast"></div>
